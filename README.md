@@ -23,7 +23,8 @@ Développée avec .NET 10, MAUI et le modèle MVVM, sous licence MIT.
 - **Statistiques** : taux de réponse, délai moyen de réponse, taux d'entretien, répartitions par statut, type de contrat, type de
   candidature et site, candidatures par semaine.
 - **Paramètres** : délai de relance, taille des pages, thème clair, sombre ou système, notifications.
-- **Sauvegarde** : export et import de toutes les données au format JSON.
+- **Sauvegarde** : export et import de toutes les données au format JSON ; export des candidatures au format
+  CSV pour Excel (consultation uniquement).
 
 ## Installer l'application (Windows)
 
