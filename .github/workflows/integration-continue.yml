@@ -3,7 +3,9 @@ name: Intégration continue
 on:
   push:
     branches: [main]
+  # Seules les PR vers main sont vérifiées : pas d'Actions pour une PR vers develop.
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
