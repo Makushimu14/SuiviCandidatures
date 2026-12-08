@@ -16,6 +16,7 @@ public partial class SauvegardeViewModel(
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(ExporterCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ExporterCsvCommand))]
     [NotifyCanExecuteChangedFor(nameof(ImporterCommand))]
     private bool occupe;
 
@@ -29,14 +30,19 @@ public partial class SauvegardeViewModel(
     public bool CheminDisponible => !string.IsNullOrEmpty(CheminDernierFichier);
 
     [RelayCommand(CanExecute = nameof(PeutAgir))]
-    private async Task ExporterAsync()
+    private Task ExporterAsync() => ExporterVersFichierAsync(() => fichiers.ExporterAsync("suivi-candidatures"));
+
+    [RelayCommand(CanExecute = nameof(PeutAgir))]
+    private Task ExporterCsvAsync() => ExporterVersFichierAsync(() => fichiers.ExporterCsvAsync("candidatures"));
+
+    private async Task ExporterVersFichierAsync(Func<Task<string>> exporter)
     {
         Occupe = true;
         Message = string.Empty;
 
         try
         {
-            string chemin = await fichiers.ExporterAsync("suivi-candidatures");
+            string chemin = await exporter();
             CheminDernierFichier = chemin;
             Message = $"Données exportées dans : {chemin}";
         }

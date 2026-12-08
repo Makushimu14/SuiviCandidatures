@@ -50,6 +50,7 @@ public static class ProgrammeApplication
         constructeur.Services.AddSingleton<IServiceRelances, ServiceRelances>();
         constructeur.Services.AddSingleton<IServiceStatistiques, ServiceStatistiques>();
         constructeur.Services.AddSingleton<IServiceSauvegarde, ServiceSauvegarde>();
+        constructeur.Services.AddSingleton<IServiceExportCsv, ServiceExportCsv>();
         constructeur.Services.AddSingleton<ServiceFichiersSauvegarde>();
         constructeur.Services.AddSingleton<IServiceRappels, ServiceRappels>();
         constructeur.Services.AddSingleton<ServiceMinuteurRappels>();

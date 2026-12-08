@@ -35,7 +35,7 @@
             <Label Text="{Binding MessageNotification}" Style="{StaticResource TexteSecondaire}" />
 
             <Label Text="Données" FontAttributes="Bold" Margin="0,16,0,0" />
-            <Label Text="Exportez vos données dans un fichier JSON pour les sauvegarder ou les transférer. Importer remplace toutes les données actuelles (une sauvegarde automatique est créée avant)."
+            <Label Text="Exportez vos données dans un fichier JSON pour les sauvegarder ou les transférer. Importer remplace toutes les données actuelles (une sauvegarde automatique est créée avant). L'export CSV contient les candidatures, à consulter dans Excel : il ne peut pas être réimporté."
                    Style="{StaticResource TexteSecondaire}" />
             <HorizontalStackLayout Spacing="12">
                 <Button Text="Exporter les données" Command="{Binding Sauvegarde.ExporterCommand}" />
@@ -44,6 +44,8 @@
                         BorderColor="{StaticResource CouleurPrimaire}"
                         TextColor="{StaticResource CouleurPrimaire}" />
             </HorizontalStackLayout>
+            <Button Text="Exporter en CSV (Excel)" Command="{Binding Sauvegarde.ExporterCsvCommand}"
+                    HorizontalOptions="Start" />
             <Label Text="{Binding Sauvegarde.Message}" Style="{StaticResource TexteSecondaire}" />
             <Button Text="Copier le chemin du fichier" Command="{Binding Sauvegarde.CopierCheminCommand}"
                     IsVisible="{Binding Sauvegarde.CheminDisponible}" />
