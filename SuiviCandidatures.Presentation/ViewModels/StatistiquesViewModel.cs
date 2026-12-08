@@ -211,7 +211,12 @@ public partial class StatistiquesViewModel : ViewModelDeBase
                 Labels = statistiques.ParSite.Select(p => p.Libelle).ToArray(),
                 LabelsPaint = new SolidColorPaint(texte),
                 TextSize = TailleTexteGraphique,
-                IsInverted = true
+                IsInverted = true,
+                // Un libellé par barre : sinon LiveCharts n'en affiche qu'un sur deux.
+                MinStep = 1,
+                ForceStepToMin = true,
+                // Pas de lignes horizontales : elles barreraient les valeurs affichées au bout des barres.
+                SeparatorsPaint = null
             }
         ];
         AxesXSites =
