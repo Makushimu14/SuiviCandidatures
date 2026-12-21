@@ -60,6 +60,7 @@ public static class ProgrammeApplication
         constructeur.Services.AddSingleton<IServiceNavigation, ServiceNavigation>();
         constructeur.Services.AddSingleton<IServiceLiensExternes, ServiceLiensExternes>();
         constructeur.Services.AddSingleton<IServiceDialogues, ServiceDialogues>();
+        constructeur.Services.AddSingleton<IServiceProfil, ServiceProfil>();
         constructeur.Services.AddSingleton<ServiceTheme>();
 #if WINDOWS
         constructeur.Services.AddSingleton<IServiceNotificationsSysteme, ServiceNotificationsWindows>();
@@ -89,6 +90,8 @@ public static class ProgrammeApplication
         constructeur.Services.AddTransient<PageStatistiques>();
         constructeur.Services.AddTransient<StatistiquesViewModel>();
         constructeur.Services.AddTransient<SauvegardeViewModel>();
+        constructeur.Services.AddTransient<PageProfil>();
+        constructeur.Services.AddTransient<ProfilViewModel>();
         constructeur.Services.AddTransient<PageParametres>();
         constructeur.Services.AddTransient<ParametresViewModel>();
 

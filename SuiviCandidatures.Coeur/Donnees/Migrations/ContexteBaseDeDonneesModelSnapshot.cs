@@ -193,6 +193,26 @@ namespace SuiviCandidatures.Coeur.Donnees.Migrations
                     b.ToTable("Contacts");
                 });
 
+            modelBuilder.Entity("SuiviCandidatures.Coeur.Modeles.CurriculumVitae", b =>
+                {
+                    b.Property<int>("Identifiant")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Contenu")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Identifiant");
+
+                    b.ToTable("CurriculumVitae");
+                });
+
             modelBuilder.Entity("SuiviCandidatures.Coeur.Modeles.Entreprise", b =>
                 {
                     b.Property<int>("Identifiant")
@@ -268,6 +288,77 @@ namespace SuiviCandidatures.Coeur.Donnees.Migrations
                     b.HasKey("Identifiant");
 
                     b.ToTable("Parametres");
+                });
+
+            modelBuilder.Entity("SuiviCandidatures.Coeur.Modeles.ProfilCandidat", b =>
+                {
+                    b.Property<int>("Identifiant")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Atouts")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ConsignesRedaction")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Disponibilite")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Mail")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Motivations")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nom")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Prenom")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Presentation")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Telephone")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TitreProfessionnel")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Ville")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Identifiant");
+
+                    b.ToTable("Profils");
+                });
+
+            modelBuilder.Entity("SuiviCandidatures.Coeur.Modeles.Projet", b =>
+                {
+                    b.Property<int>("Identifiant")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Lien")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Role")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Technologies")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Identifiant");
+
+                    b.ToTable("Projets");
                 });
 
             modelBuilder.Entity("CandidatureContact", b =>

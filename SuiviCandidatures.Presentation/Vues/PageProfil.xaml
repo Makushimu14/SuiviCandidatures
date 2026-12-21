@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage x:Class="SuiviCandidatures.Presentation.Vues.PageProfil"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:SuiviCandidatures.Presentation.ViewModels"
+             xmlns:modeles="clr-namespace:SuiviCandidatures.Coeur.Modeles;assembly=SuiviCandidatures.Coeur"
+             x:DataType="viewmodels:ProfilViewModel"
+             Title="Profil">
+    <ScrollView>
+        <VerticalStackLayout Padding="32" Spacing="16" MaximumWidthRequest="760" HorizontalOptions="Start">
+
+            <Label Text="{Binding Titre}" Style="{StaticResource TitrePage}" />
+            <Label Text="Ces informations serviront à préparer tes CV et messages de candidature." Style="{StaticResource TexteSecondaire}" />
+
+            <Border Style="{StaticResource Carte}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Mes informations" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="Prénom" />
+                    <Entry Text="{Binding Profil.Prenom}" />
+                    <Label Text="Nom" />
+                    <Entry Text="{Binding Profil.Nom}" />
+                    <Label Text="Mail" />
+                    <Entry Text="{Binding Profil.Mail}" Keyboard="Email" />
+                    <Label Text="Téléphone" />
+                    <Entry Text="{Binding Profil.Telephone}" Keyboard="Telephone" />
+                    <Label Text="Ville" />
+                    <Entry Text="{Binding Profil.Ville}" />
+                    <Label Text="Titre professionnel" />
+                    <Entry Text="{Binding Profil.TitreProfessionnel}" Placeholder="Développeur .NET" />
+                    <Label Text="Présentation" />
+                    <Editor Text="{Binding Profil.Presentation}" Placeholder="Ton parcours en quelques phrases" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                    <Label Text="Points forts" />
+                    <Editor Text="{Binding Profil.Atouts}" Placeholder="Compétences et qualités à mettre en avant" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                    <Label Text="Recherche et motivations" />
+                    <Editor Text="{Binding Profil.Motivations}" Placeholder="Poste recherché et ce qui te motive" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                    <Label Text="Disponibilité" />
+                    <Entry Text="{Binding Profil.Disponibilite}" Placeholder="Immédiate, préavis de 1 mois…" />
+                    <Label Text="Consignes de rédaction" />
+                    <Editor Text="{Binding Profil.ConsignesRedaction}" Placeholder="Ton souhaité, choses à ne pas écrire" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                    <Button Text="Enregistrer mes informations" Command="{Binding EnregistrerProfilCommand}" HorizontalOptions="Start" />
+                    <Label Text="{Binding MessageProfil}" Style="{StaticResource TexteSecondaire}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Carte}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Mes CV de base" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="Aucun CV : ajoutes-en au moins un." IsVisible="{Binding AucunCurriculumVitae}" Style="{StaticResource TexteSecondaire}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding CurriculumVitae}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="modeles:CurriculumVitae">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="{Binding Nom}" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="Modifier" Clicked="QuandModifierCurriculumVitaeClique" />
+                                    <Button Grid.Column="2" Text="Supprimer" Clicked="QuandSupprimerCurriculumVitaeClique" BackgroundColor="Transparent" BorderWidth="1" BorderColor="{StaticResource CouleurPrimaire}" TextColor="{StaticResource CouleurPrimaire}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button Text="Ajouter un CV" Command="{Binding AjouterCurriculumVitaeCommand}" HorizontalOptions="Start" />
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding FormulaireCurriculumVitaeVisible}">
+                        <Button Text="Lire un fichier (PDF, Word, texte)…" Command="{Binding ImporterFichierCommand}" HorizontalOptions="Start" BackgroundColor="Transparent" BorderWidth="1" BorderColor="{StaticResource CouleurPrimaire}" TextColor="{StaticResource CouleurPrimaire}" />
+                        <Label Text="Nom du CV *" />
+                        <Entry Text="{Binding CurriculumVitaeEnEdition.Nom}" />
+                        <Label Text="Contenu * (relis le texte lu depuis un fichier)" />
+                        <Editor Text="{Binding CurriculumVitaeEnEdition.Contenu}" HeightRequest="260" />
+                        <HorizontalStackLayout Spacing="12">
+                            <Button Text="Enregistrer le CV" Command="{Binding EnregistrerCurriculumVitaeCommand}" />
+                            <Button Text="Annuler" Command="{Binding AnnulerCurriculumVitaeCommand}" BackgroundColor="Transparent" BorderWidth="1" BorderColor="{StaticResource CouleurPrimaire}" TextColor="{StaticResource CouleurPrimaire}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <Label Text="{Binding MessageCurriculumVitae}" TextColor="#DC2626" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Carte}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Mes projets" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="Aucun projet." IsVisible="{Binding AucunProjet}" Style="{StaticResource TexteSecondaire}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Projets}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="modeles:Projet">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="{Binding Nom}" FontAttributes="Bold" />
+                                        <Label Text="{Binding Technologies}" FontSize="12" Style="{StaticResource TexteSecondaire}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1" Text="Modifier" Clicked="QuandModifierProjetClique" />
+                                    <Button Grid.Column="2" Text="Supprimer" Clicked="QuandSupprimerProjetClique" BackgroundColor="Transparent" BorderWidth="1" BorderColor="{StaticResource CouleurPrimaire}" TextColor="{StaticResource CouleurPrimaire}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button Text="Ajouter un projet" Command="{Binding AjouterProjetCommand}" HorizontalOptions="Start" />
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding FormulaireProjetVisible}">
+                    <Label Text="Nom du projet *" />
+                    <Entry Text="{Binding ProjetEnEdition.Nom}" />
+                    <Label Text="Description" />
+                    <Editor Text="{Binding ProjetEnEdition.Description}" Placeholder="Le besoin, ce que fait le projet, les résultats" AutoSize="TextChanges" MinimumHeightRequest="80" />
+                    <Label Text="Technologies" />
+                    <Entry Text="{Binding ProjetEnEdition.Technologies}" />
+                    <Label Text="Mon rôle" />
+                    <Entry Text="{Binding ProjetEnEdition.Role}" />
+                    <Label Text="Lien" />
+                    <Entry Text="{Binding ProjetEnEdition.Lien}" Keyboard="Url" />
+                        <HorizontalStackLayout Spacing="12">
+                            <Button Text="Enregistrer le projet" Command="{Binding EnregistrerProjetCommand}" />
+                            <Button Text="Annuler" Command="{Binding AnnulerProjetCommand}" BackgroundColor="Transparent" BorderWidth="1" BorderColor="{StaticResource CouleurPrimaire}" TextColor="{StaticResource CouleurPrimaire}" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                    <Label Text="{Binding MessageProjet}" TextColor="#DC2626" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
