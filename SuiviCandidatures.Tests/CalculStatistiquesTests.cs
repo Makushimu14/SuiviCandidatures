@@ -172,4 +172,39 @@ public class CalculStatistiquesTests
         Assert.Equal("Indeed", statistiques.ParSite[0].Libelle);
         Assert.Equal("LinkedIn", statistiques.ParSite[1].Libelle);
     }
+
+    [Fact]
+    public void Jusqu_au_maximum_chaque_site_a_sa_barre()
+    {
+        Statistiques statistiques = Calculer(SitesDistincts(CalculStatistiques.NombreMaximumSites));
+
+        Assert.Equal(CalculStatistiques.NombreMaximumSites, statistiques.ParSite.Count);
+        Assert.DoesNotContain(statistiques.ParSite, p => p.Libelle == CalculStatistiques.LibelleAutresSites);
+        Assert.Empty(statistiques.AutresSites);
+    }
+
+    [Fact]
+    public void Au_dela_du_maximum_les_sites_les_moins_utilises_sont_reunis_dans_Autres_sans_en_perdre()
+    {
+        CandidatureBrute[] candidatures =
+        [
+            .. SitesDistincts(12),
+            Candidature(StatutCandidature.EnAttenteReponse, sites: ["Site 12"])
+        ];
+
+        Statistiques statistiques = Calculer(candidatures);
+
+        Assert.Equal(CalculStatistiques.NombreMaximumSites, statistiques.ParSite.Count);
+        Assert.Equal("Site 12", statistiques.ParSite[0].Libelle);
+        Assert.Equal(CalculStatistiques.LibelleAutresSites, statistiques.ParSite[^1].Libelle);
+        Assert.Equal(6, statistiques.AutresSites.Count);
+        Assert.Equal(6, statistiques.ParSite[^1].Valeur);
+        Assert.Equal(13, statistiques.ParSite.Sum(p => p.Valeur));
+    }
+
+    /// <summary>Une candidature par site : « Site 01 », « Site 02 », etc.</summary>
+    private static CandidatureBrute[] SitesDistincts(int nombre) =>
+        Enumerable.Range(1, nombre)
+            .Select(numero => Candidature(StatutCandidature.EnAttenteReponse, sites: [$"Site {numero:00}"]))
+            .ToArray();
 }

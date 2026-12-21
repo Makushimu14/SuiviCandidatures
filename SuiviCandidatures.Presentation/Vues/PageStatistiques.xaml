@@ -77,6 +77,8 @@
                             <lvc:CartesianChart Series="{Binding SeriesSites}"
                                                 XAxes="{Binding AxesXSites}" YAxes="{Binding AxesYSites}"
                                                 HeightRequest="{Binding HauteurGraphiqueSites}" />
+                            <Label Text="{Binding LegendeAutresSites}" IsVisible="{Binding AutresSitesVisibles}"
+                                   FontSize="12" />
                             <Label Text="Renseigné à partir des offres liées aux candidatures."
                                    FontSize="12" Style="{StaticResource TexteSecondaire}" />
                         </VerticalStackLayout>

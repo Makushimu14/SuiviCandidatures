@@ -17,4 +17,5 @@ public sealed record Statistiques(
     IReadOnlyList<PointStatistique> ParTypeContrat,
     IReadOnlyList<PointStatistique> ParTypeCandidature,
     IReadOnlyList<PointStatistique> ParSite,
+    IReadOnlyList<PointStatistique> AutresSites,
     IReadOnlyList<PointStatistique> ParSemaine);
