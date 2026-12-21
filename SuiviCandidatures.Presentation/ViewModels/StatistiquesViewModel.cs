@@ -16,8 +16,6 @@ public partial class StatistiquesViewModel : ViewModelDeBase
 {
     private const string Absent = "—";
     private const float TailleTexteGraphique = 12;
-    private const double HauteurParSite = 34;
-    private const double HauteurMinimaleGraphiqueSites = 140;
 
     private static readonly CultureInfo Francais = CultureInfo.GetCultureInfo("fr-FR");
 
@@ -106,7 +104,14 @@ public partial class StatistiquesViewModel : ViewModelDeBase
     private Axis[] axesYSites = [];
 
     [ObservableProperty]
-    private double hauteurGraphiqueSites = HauteurMinimaleGraphiqueSites;
+    private string legendeAutresSites = string.Empty;
+
+    [ObservableProperty]
+    private bool autresSitesVisibles;
+
+    // Le graphique occupe aussi la colonne de la liste « Autres » quand elle n'a rien à afficher.
+    [ObservableProperty]
+    private int colonnesGraphiqueSites = 2;
 
     [ObservableProperty]
     private ISeries[] seriesSemaines = [];
@@ -198,6 +203,8 @@ public partial class StatistiquesViewModel : ViewModelDeBase
             new RowSeries<int>
             {
                 Values = statistiques.ParSite.Select(p => p.Valeur).ToArray(),
+                // Sans cela, l'infobulle prend la valeur pour un rang dans les noms et affiche un autre site.
+                YToolTipLabelFormatter = point => $"{statistiques.ParSite[point.Index].Libelle} : {point.Model}",
                 Fill = new SolidColorPaint(CouleurPrincipale),
                 DataLabelsPaint = new SolidColorPaint(texte),
                 DataLabelsSize = TailleTexteGraphique,
@@ -230,7 +237,11 @@ public partial class StatistiquesViewModel : ViewModelDeBase
                 SeparatorsPaint = new SolidColorPaint(grille) { StrokeThickness = 1 }
             }
         ];
-        HauteurGraphiqueSites = Math.Max(HauteurMinimaleGraphiqueSites, (statistiques.ParSite.Count * HauteurParSite) + 50);
+        AutresSitesVisibles = statistiques.AutresSites.Count > 0;
+        ColonnesGraphiqueSites = AutresSitesVisibles ? 1 : 2;
+        LegendeAutresSites = string.Join(
+            Environment.NewLine,
+            statistiques.AutresSites.Select(site => $"{site.Libelle} ({site.Valeur})"));
 
         // Semaines : colonnes verticales.
         SeriesSemaines =

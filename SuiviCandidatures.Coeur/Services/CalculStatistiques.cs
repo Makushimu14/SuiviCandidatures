@@ -16,7 +16,10 @@ public static class CalculStatistiques
 {
     public const int NombreSemaines = 12;
 
-    private const int NombreMaximumSites = 8;
+    /// <summary>Nombre maximum de barres du graphique des sites, barre « Autres » comprise.</summary>
+    public const int NombreMaximumSites = 7;
+
+    public const string LibelleAutresSites = "Autres";
 
     private static readonly CultureInfo Francais = CultureInfo.GetCultureInfo("fr-FR");
 
@@ -64,6 +67,8 @@ public static class CalculStatistiques
             .Select(delai => delai!.Value)
             .ToList();
 
+        (List<PointStatistique> parSite, List<PointStatistique> autresSites) = RegrouperSites(RepartirParSite(candidatures));
+
         return new Statistiques(
             candidatures.Count,
             nombreReponses,
@@ -76,7 +81,8 @@ public static class CalculStatistiques
             Repartir<StatutCandidature>(candidatures.Select(c => c.Statut)),
             Repartir<TypeContrat>(candidatures.Select(c => c.TypeContrat)),
             Repartir<TypeCandidature>(candidatures.Select(c => c.TypeCandidature)),
-            RepartirParSite(candidatures),
+            parSite,
+            autresSites,
             RepartirParSemaine(datesCandidaturesRecentes, aujourdhui));
     }
 
@@ -133,8 +139,25 @@ public static class CalculStatistiques
             .Select(groupe => new PointStatistique(groupe.Key, groupe.Key, groupe.Count()))
             .OrderByDescending(point => point.Valeur)
             .ThenBy(point => point.Libelle, StringComparer.CurrentCultureIgnoreCase)
-            .Take(NombreMaximumSites)
             .ToList();
+
+    /// <summary>
+    /// Au-delà du maximum, les sites les moins utilisés sont réunis dans une barre « Autres », placée en dernier.
+    /// Leur détail est retourné à part, pour la légende.
+    /// </summary>
+    private static (List<PointStatistique> Barres, List<PointStatistique> Autres) RegrouperSites(List<PointStatistique> sites)
+    {
+        if (sites.Count <= NombreMaximumSites)
+        {
+            return (sites, []);
+        }
+
+        List<PointStatistique> autres = sites.Skip(NombreMaximumSites - 1).ToList();
+        List<PointStatistique> barres = sites.Take(NombreMaximumSites - 1).ToList();
+        barres.Add(new PointStatistique(LibelleAutresSites, LibelleAutresSites, autres.Sum(site => site.Valeur)));
+
+        return (barres, autres);
+    }
 
     private static List<PointStatistique> RepartirParSemaine(IReadOnlyList<DateTime> dates, DateTime aujourdhui)
     {
