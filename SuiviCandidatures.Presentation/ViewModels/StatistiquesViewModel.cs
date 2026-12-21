@@ -16,10 +16,6 @@ public partial class StatistiquesViewModel : ViewModelDeBase
 {
     private const string Absent = "—";
     private const float TailleTexteGraphique = 12;
-    private const double HauteurParSite = 34;
-    private const double HauteurMinimaleGraphiqueSites = 140;
-    // Même hauteur que les graphiques en secteurs de la colonne de droite (voir PageStatistiques.xaml).
-    private const double HauteurMaximaleGraphiqueSites = 240;
 
     private static readonly CultureInfo Francais = CultureInfo.GetCultureInfo("fr-FR");
 
@@ -106,9 +102,6 @@ public partial class StatistiquesViewModel : ViewModelDeBase
 
     [ObservableProperty]
     private Axis[] axesYSites = [];
-
-    [ObservableProperty]
-    private double hauteurGraphiqueSites = HauteurMinimaleGraphiqueSites;
 
     [ObservableProperty]
     private string legendeAutresSites = string.Empty;
@@ -238,14 +231,10 @@ public partial class StatistiquesViewModel : ViewModelDeBase
                 SeparatorsPaint = new SolidColorPaint(grille) { StrokeThickness = 1 }
             }
         ];
-        HauteurGraphiqueSites = Math.Clamp(
-            (statistiques.ParSite.Count * HauteurParSite) + 50,
-            HauteurMinimaleGraphiqueSites,
-            HauteurMaximaleGraphiqueSites);
-
         AutresSitesVisibles = statistiques.AutresSites.Count > 0;
-        LegendeAutresSites = $"{CalculStatistiques.LibelleAutresSites} : "
-            + string.Join(", ", statistiques.AutresSites.Select(site => $"{site.Libelle} ({site.Valeur})"));
+        LegendeAutresSites = string.Join(
+            Environment.NewLine,
+            statistiques.AutresSites.Select(site => $"{site.Libelle} ({site.Valeur})"));
 
         // Semaines : colonnes verticales.
         SeriesSemaines =

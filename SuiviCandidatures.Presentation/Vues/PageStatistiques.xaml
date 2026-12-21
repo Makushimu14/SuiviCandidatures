@@ -74,13 +74,20 @@
                     <Border Style="{StaticResource Carte}">
                         <VerticalStackLayout Spacing="10">
                             <Label Text="Candidatures par site" FontAttributes="Bold" FontSize="16" />
-                            <lvc:CartesianChart Series="{Binding SeriesSites}"
-                                                XAxes="{Binding AxesXSites}" YAxes="{Binding AxesYSites}"
-                                                HeightRequest="{Binding HauteurGraphiqueSites}" />
-                            <Label Text="{Binding LegendeAutresSites}" IsVisible="{Binding AutresSitesVisibles}"
-                                   FontSize="12" />
-                            <Label Text="Renseigné à partir des offres liées aux candidatures."
-                                   FontSize="12" Style="{StaticResource TexteSecondaire}" />
+                            <!-- Hauteur fixe, égale à celle des graphiques en secteurs voisins : la légende et la note tiennent dedans. -->
+                            <Grid HeightRequest="240" RowDefinitions="*,Auto" ColumnDefinitions="*,Auto" RowSpacing="10" ColumnSpacing="12">
+                                <lvc:CartesianChart Series="{Binding SeriesSites}"
+                                                    XAxes="{Binding AxesXSites}" YAxes="{Binding AxesYSites}" />
+                                <ScrollView Grid.Column="1" WidthRequest="160" IsVisible="{Binding AutresSitesVisibles}">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Text="Autres :" FontSize="12" FontAttributes="Bold" />
+                                        <Label Text="{Binding LegendeAutresSites}" FontSize="12" />
+                                    </VerticalStackLayout>
+                                </ScrollView>
+                                <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                       Text="Renseigné à partir des offres liées aux candidatures."
+                                       FontSize="12" Style="{StaticResource TexteSecondaire}" />
+                            </Grid>
                         </VerticalStackLayout>
                     </Border>
                 </VerticalStackLayout>
