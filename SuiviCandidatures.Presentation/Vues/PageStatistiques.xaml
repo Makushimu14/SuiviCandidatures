@@ -75,10 +75,10 @@
                         <VerticalStackLayout Spacing="10">
                             <Label Text="Candidatures par site" FontAttributes="Bold" FontSize="16" />
                             <!-- Hauteur fixe, égale à celle des graphiques en secteurs voisins : la légende et la note tiennent dedans. -->
-                            <Grid HeightRequest="240" RowDefinitions="*,Auto" ColumnDefinitions="*,Auto" RowSpacing="10" ColumnSpacing="12">
-                                <lvc:CartesianChart Series="{Binding SeriesSites}"
+                            <Grid HeightRequest="240" RowDefinitions="*,Auto" ColumnDefinitions="*,160" RowSpacing="10" ColumnSpacing="12">
+                                <lvc:CartesianChart Series="{Binding SeriesSites}" Grid.ColumnSpan="{Binding ColonnesGraphiqueSites}"
                                                     XAxes="{Binding AxesXSites}" YAxes="{Binding AxesYSites}" />
-                                <ScrollView Grid.Column="1" WidthRequest="160" IsVisible="{Binding AutresSitesVisibles}">
+                                <ScrollView Grid.Column="1" IsVisible="{Binding AutresSitesVisibles}">
                                     <VerticalStackLayout Spacing="4">
                                         <Label Text="Autres :" FontSize="12" FontAttributes="Bold" />
                                         <Label Text="{Binding LegendeAutresSites}" FontSize="12" />
