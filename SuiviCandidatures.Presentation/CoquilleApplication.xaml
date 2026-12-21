@@ -15,6 +15,7 @@
     <ShellContent Title="Candidatures" Route="Candidatures" ContentTemplate="{DataTemplate vues:PageListeCandidatures}" />
     <ShellContent Title="Entreprises" Route="Entreprises" ContentTemplate="{DataTemplate vues:PageListeEntreprises}" />
     <ShellContent Title="Statistiques" Route="Statistiques" ContentTemplate="{DataTemplate vues:PageStatistiques}" />
+    <ShellContent Title="Profil" Route="Profil" ContentTemplate="{DataTemplate vues:PageProfil}" />
     <ShellContent Title="Paramètres" Route="Parametres" ContentTemplate="{DataTemplate vues:PageParametres}" />
 
 </Shell>

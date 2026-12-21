@@ -38,6 +38,32 @@ public sealed class ServiceSauvegarde(IDbContextFactory<ContexteBaseDeDonnees> f
         await contexte.Candidatures.ExecuteDeleteAsync(jeton);
         await contexte.Entreprises.ExecuteDeleteAsync(jeton);
 
+        // Une sauvegarde de version 1 ne contient pas le profil : celui en place est alors conservé.
+        if (contenu.Version >= 2)
+        {
+            await contexte.Profils.ExecuteDeleteAsync(jeton);
+            await contexte.CurriculumVitae.ExecuteDeleteAsync(jeton);
+            await contexte.Projets.ExecuteDeleteAsync(jeton);
+
+            if (contenu.Profil is { } profil)
+            {
+                profil.Identifiant = ProfilCandidat.IdentifiantUnique;
+                contexte.Profils.Add(profil);
+            }
+
+            foreach (CurriculumVitae curriculumVitae in contenu.CurriculumVitae)
+            {
+                curriculumVitae.Identifiant = 0;
+                contexte.CurriculumVitae.Add(curriculumVitae);
+            }
+
+            foreach (Projet projet in contenu.Projets)
+            {
+                projet.Identifiant = 0;
+                contexte.Projets.Add(projet);
+            }
+        }
+
         Dictionary<int, Entreprise> entreprises = [];
         Dictionary<int, AdresseEntreprise> adresses = [];
         Dictionary<int, Contact> contacts = [];
@@ -158,6 +184,9 @@ public sealed class ServiceSauvegarde(IDbContextFactory<ContexteBaseDeDonnees> f
         return new ContenuSauvegarde
         {
             DateExport = DateTime.Now,
+            Profil = await contexte.Profils.AsNoTracking().FirstOrDefaultAsync(jeton),
+            CurriculumVitae = await contexte.CurriculumVitae.AsNoTracking().OrderBy(c => c.Identifiant).ToListAsync(jeton),
+            Projets = await contexte.Projets.AsNoTracking().OrderBy(p => p.Identifiant).ToListAsync(jeton),
             Entreprises = entreprises.Select(e => new EntrepriseSauvegarde
             {
                 Identifiant = e.Identifiant,
@@ -241,10 +270,20 @@ public sealed class ServiceSauvegarde(IDbContextFactory<ContexteBaseDeDonnees> f
     /// <summary>Vérifie la cohérence complète du fichier : version, unicité des identifiants, références et valeurs.</summary>
     private static void Valider(ContenuSauvegarde contenu)
     {
-        if (contenu.Version != ContenuSauvegarde.VersionActuelle)
+        if (contenu.Version is < 1 or > ContenuSauvegarde.VersionActuelle)
         {
             throw new ExceptionValidationMetier(
                 $"Ce fichier utilise un format de sauvegarde non pris en charge (version {contenu.Version}).");
+        }
+
+        if (contenu.CurriculumVitae.Any(c => string.IsNullOrWhiteSpace(c?.Nom) || string.IsNullOrWhiteSpace(c.Contenu)))
+        {
+            throw new ExceptionValidationMetier("Le fichier contient un CV sans nom ou sans contenu.");
+        }
+
+        if (contenu.Projets.Any(p => string.IsNullOrWhiteSpace(p?.Nom)))
+        {
+            throw new ExceptionValidationMetier("Le fichier contient un projet sans nom.");
         }
 
         VerifierUnicite(contenu.Entreprises.Select(e => e.Identifiant), "entreprises");

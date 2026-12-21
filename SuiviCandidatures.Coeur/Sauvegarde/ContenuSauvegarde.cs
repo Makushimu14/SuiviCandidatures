@@ -1,3 +1,4 @@
+using SuiviCandidatures.Coeur.Modeles;
 using SuiviCandidatures.Coeur.Modeles.Enumerations;
 
 namespace SuiviCandidatures.Coeur.Sauvegarde;
@@ -9,7 +10,8 @@ namespace SuiviCandidatures.Coeur.Sauvegarde;
 /// </summary>
 public sealed class ContenuSauvegarde
 {
-    public const int VersionActuelle = 1;
+    /// <summary>La version 2 ajoute le profil, les CV et les projets. La version 1 reste importable.</summary>
+    public const int VersionActuelle = 2;
 
     public int Version { get; set; } = VersionActuelle;
 
@@ -18,6 +20,12 @@ public sealed class ContenuSauvegarde
     public List<EntrepriseSauvegarde> Entreprises { get; set; } = [];
 
     public List<CandidatureSauvegarde> Candidatures { get; set; } = [];
+
+    public ProfilCandidat? Profil { get; set; }
+
+    public List<CurriculumVitae> CurriculumVitae { get; set; } = [];
+
+    public List<Projet> Projets { get; set; } = [];
 }
 
 public sealed class EntrepriseSauvegarde

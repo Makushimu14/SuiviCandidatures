@@ -12,6 +12,9 @@ public class ContexteBaseDeDonnees(DbContextOptions<ContexteBaseDeDonnees> optio
     public DbSet<OffreCandidature> Offres => Set<OffreCandidature>();
     public DbSet<ActionCandidature> Actions => Set<ActionCandidature>();
     public DbSet<Parametres> Parametres => Set<Parametres>();
+    public DbSet<ProfilCandidat> Profils => Set<ProfilCandidat>();
+    public DbSet<CurriculumVitae> CurriculumVitae => Set<CurriculumVitae>();
+    public DbSet<Projet> Projets => Set<Projet>();
 
     protected override void OnModelCreating(ModelBuilder constructeur)
     {
@@ -76,6 +79,25 @@ public class ContexteBaseDeDonnees(DbContextOptions<ContexteBaseDeDonnees> optio
         constructeur.Entity<OffreCandidature>(entite =>
         {
             entite.HasKey(o => o.Identifiant);
+        });
+
+        constructeur.Entity<ProfilCandidat>(entite =>
+        {
+            entite.HasKey(p => p.Identifiant);
+            entite.Property(p => p.Identifiant).ValueGeneratedNever();
+        });
+
+        constructeur.Entity<CurriculumVitae>(entite =>
+        {
+            entite.HasKey(c => c.Identifiant);
+            entite.Property(c => c.Nom).IsRequired().HasMaxLength(200);
+            entite.Property(c => c.Contenu).IsRequired();
+        });
+
+        constructeur.Entity<Projet>(entite =>
+        {
+            entite.HasKey(p => p.Identifiant);
+            entite.Property(p => p.Nom).IsRequired().HasMaxLength(200);
         });
 
         constructeur.Entity<Parametres>(entite =>
